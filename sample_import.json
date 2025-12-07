@@ -1,0 +1,180 @@
+{
+  "lists": [
+    {
+      "name": "Backlog",
+      "cards": [
+        {
+          "name": "Implement User Authentication",
+          "desc": "Add secure user authentication system with OAuth2 support.\n\n## Requirements\n- Support email/password login\n- Add social login (Google, GitHub)\n- Implement JWT tokens\n- Add password reset functionality\n\n## Technical Notes\n- Use bcrypt for password hashing\n- Session timeout: 24 hours",
+          "labels": ["Feature", "High Priority"],
+          "checklists": [
+            {
+              "name": "Backend Tasks",
+              "items": [
+                "Set up authentication middleware",
+                "Create user model and database schema",
+                "Implement password hashing with bcrypt",
+                "Add JWT token generation and validation",
+                "Create login/logout endpoints",
+                "Add password reset functionality"
+              ]
+            },
+            {
+              "name": "Frontend Tasks",
+              "items": [
+                "Create login form component",
+                "Add signup form",
+                "Implement OAuth buttons",
+                "Add password reset flow",
+                "Handle JWT storage and refresh"
+              ]
+            },
+            {
+              "name": "Testing",
+              "items": [
+                "Unit tests for auth middleware",
+                "Integration tests for login flow",
+                "Security testing",
+                "Test OAuth providers"
+              ]
+            }
+          ],
+          "comments": [
+            "Consider using Auth0 or Firebase Auth for faster implementation",
+            "Make sure to implement rate limiting on login endpoints to prevent brute force attacks",
+            "Don't forget to add proper error messages for failed login attempts"
+          ]
+        },
+        {
+          "name": "Fix Payment Processing Bug",
+          "desc": "Users are reporting failed payment processing when using certain credit cards.\n\nError: \"Transaction declined - invalid card number\"\n\n**Steps to Reproduce:**\n1. Add items to cart\n2. Proceed to checkout\n3. Enter Visa card ending in 4242\n4. Submit payment\n\n**Expected:** Payment processes successfully\n**Actual:** Error message appears\n\n**Affected Users:** ~15% of transactions",
+          "labels": ["Bug", "Critical", "Payment"],
+          "checklists": [
+            {
+              "name": "Investigation",
+              "items": [
+                "Review payment gateway logs",
+                "Check card validation logic",
+                "Test with different card types",
+                "Review recent payment code changes"
+              ]
+            },
+            {
+              "name": "Fix & Deploy",
+              "items": [
+                "Implement fix",
+                "Add unit tests",
+                "Test in staging environment",
+                "Deploy to production",
+                "Monitor error rates"
+              ]
+            }
+          ],
+          "comments": [
+            "High priority - affecting revenue",
+            "Payment gateway support ticket #12345 opened",
+            "Scheduled for next sprint"
+          ]
+        },
+        {
+          "name": "Improve Dashboard Performance",
+          "desc": "Dashboard is loading slowly for users with large datasets.\n\nCurrent load time: 8-12 seconds\nTarget load time: < 2 seconds\n\n## Optimization Ideas\n- Implement lazy loading for widgets\n- Add data pagination\n- Cache frequently accessed data\n- Optimize database queries",
+          "labels": ["Performance", "Enhancement"],
+          "checklists": [
+            {
+              "name": "Optimization Tasks",
+              "items": [
+                "Profile current performance bottlenecks",
+                "Implement query optimization",
+                "Add caching layer (Redis)",
+                "Implement lazy loading for charts",
+                "Add pagination for data tables",
+                "Optimize bundle size"
+              ]
+            }
+          ],
+          "comments": [
+            "Users with > 10k records are most affected",
+            "Consider implementing virtual scrolling for large tables"
+          ]
+        },
+        {
+          "name": "Add Dark Mode Support",
+          "desc": "Implement dark mode theme toggle for better user experience.\n\n## Design Specs\n- Follow Material Design dark theme guidelines\n- Add toggle in user settings\n- Remember user preference\n- Smooth transition between themes",
+          "labels": ["Feature", "UI/UX"],
+          "checklists": [
+            {
+              "name": "Implementation",
+              "items": [
+                "Create dark theme color palette",
+                "Update CSS variables",
+                "Add theme toggle component",
+                "Implement theme persistence (localStorage)",
+                "Test all components in dark mode",
+                "Update documentation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Refactor API Error Handling",
+          "desc": "Current error handling is inconsistent across API endpoints.\n\n## Goals\n- Standardize error response format\n- Add proper HTTP status codes\n- Improve error messages for debugging\n- Add error logging",
+          "labels": ["Refactoring", "Backend"],
+          "checklists": [
+            {
+              "name": "Refactoring Steps",
+              "items": [
+                "Create standard error response format",
+                "Implement global error handler middleware",
+                "Update all API endpoints",
+                "Add error logging service",
+                "Update API documentation",
+                "Add error handling tests"
+              ]
+            }
+          ],
+          "comments": [
+            "This will improve debugging and monitoring significantly"
+          ]
+        },
+        {
+          "name": "Write API Documentation",
+          "desc": "Create comprehensive API documentation for external developers.\n\n## Content Needed\n- Authentication flow\n- All endpoint specifications\n- Request/response examples\n- Error codes and messages\n- Rate limiting information\n- Code examples in multiple languages",
+          "labels": ["Documentation"],
+          "checklists": [
+            {
+              "name": "Documentation Tasks",
+              "items": [
+                "Set up documentation framework (Swagger/OpenAPI)",
+                "Document authentication endpoints",
+                "Document user endpoints",
+                "Document data endpoints",
+                "Add code examples",
+                "Create getting started guide",
+                "Set up auto-generated docs from code"
+              ]
+            }
+          ],
+          "comments": [
+            "Consider using Postman for interactive documentation",
+            "Add a sandbox environment for testing"
+          ]
+        },
+        {
+          "name": "Simple Task: Update Footer Links",
+          "desc": "Update footer links to include new privacy policy and terms of service pages.",
+          "labels": ["UI/UX"]
+        },
+        {
+          "name": "Research Task: Evaluate New Frameworks",
+          "desc": "Research and evaluate modern frontend frameworks for potential migration.\n\n## Frameworks to Evaluate\n- Next.js 14\n- SvelteKit\n- Astro\n\n## Evaluation Criteria\n- Performance\n- Developer experience\n- Community support\n- Migration effort\n- Bundle size\n- SEO capabilities",
+          "labels": ["Research"],
+          "comments": [
+            "This is a research task only - no implementation yet",
+            "Present findings to team after 2 weeks"
+          ]
+        }
+      ]
+    }
+  ]
+}
